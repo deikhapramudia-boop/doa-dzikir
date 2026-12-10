@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Doa & Dzikir Segala Situasi</title>
+<meta name="theme-color" content="#0d6b62" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1819" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header id="bar"><button id="back" type="button" aria-label="Kembali" hidden>←</button><h1 id="ttl"></h1><button id="gear" type="button" aria-label="Pengaturan tampilan">Aa</button></header>
+<div id="set" hidden><span>Huruf Arab <button id="am" type="button" aria-label="Kecilkan">A−</button><button id="ap" type="button" aria-label="Besarkan">A+</button></span>
+<label><input type="checkbox" id="tl">Latin</label><label><input type="checkbox" id="tt">Arti</label></div>
+<main id="view"></main>
+<button id="up" type="button" hidden>↑</button>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))</script>
+</body>
+</html>
