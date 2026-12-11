@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cek pemasangan</title>
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:640px;margin:0 auto;padding:16px;background:#eef3f1;color:#14292a}h1{font-size:22px}li{margin:3px 0;list-style:none}.ok{color:#0a7a3b}.no{color:#b3261e;font-weight:600}.b{background:#fff;border:1px solid #d5e0dd;border-radius:12px;padding:10px 14px;margin:0 0 12px}button{font:inherit;padding:10px 16px;border-radius:10px;border:0;background:#0d6b62;color:#fff}ul{padding:0;margin:6px 0}</style></head><body>
+<h1>Cek pemasangan aplikasi</h1><p>Halaman ini memeriksa apakah semua file aplikasi ada dan siap dipasang. Tunggu sekitar 5 detik.</p>
+<div class="b" id="a">Memeriksa...</div><div class="b" id="b"></div><div class="b" id="c"></div><div class="b" id="d"></div>
+<script>
+const FILES=["app.css", "app.js", "data.js", "fonts/amiri-arabic-400-normal.woff2", "fonts/amiri-latin-400-normal.woff2", "fonts/instrument-sans-latin-400-normal.woff2", "fonts/instrument-sans-latin-500-normal.woff2", "fonts/instrument-sans-latin-600-normal.woff2", "fonts/literata-latin-400-italic.woff2", "fonts/literata-latin-400-normal.woff2", "fonts/literata-latin-600-normal.woff2", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "index.html", "manifest.webmanifest"],$=s=>document.getElementById(s);let bad=0;
+const row=(ok,t)=>`<li class="${ok?'ok':'no'}">${ok?'✓':'✗'} ${t}</li>`;
+(async()=>{
+ let h='<b>1. Keberadaan file</b><ul>';
+ for(const f of FILES){try{const r=await fetch(f,{cache:'no-store'});if(!r.ok)throw 0;h+=row(1,f)}catch(e){bad++;h+=row(0,f+' <small>(TIDAK DITEMUKAN)</small>')}}
+ $('a').innerHTML=h+'</ul>'+(bad?`<p class="no">${bad} file belum terunggah. Unggah file yang bertanda ✗ ke GitHub.</p>`:'<p class="ok">Semua file ada.</p>');
+ let m='<b>2. Manifest</b><ul>';
+ try{const j=await (await fetch('manifest.webmanifest',{cache:'no-store'})).json();
+  m+=row(j.name,'nama: '+(j.name||'-'))+row(j.start_url,'start_url: '+j.start_url)+row(j.display=='standalone','display: '+j.display);
+  for(const s of['192x192','512x512']){const ic=(j.icons||[]).find(i=>i.sizes==s);m+=row(ic,'ikon '+s+(ic?'':' tidak ada'))}
+ }catch(e){m+=row(0,'manifest tidak bisa dibaca')}
+ $('b').innerHTML=m+'</ul>';
+ let s='<b>3. Service worker</b><ul>'+row(isSecureContext,'koneksi aman (https)');
+ try{const r=await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready;s+=row(1,'service worker aktif')}catch(e){s+=row(0,'service worker gagal: '+e.message)}
+ $('c').innerHTML=s+'</ul>';
+ let p=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();p=e;show()});
+ const show=()=>{$('d').innerHTML='<b>4. Chrome</b><p class="ok">Chrome menyatakan aplikasi ini BISA dipasang.</p><button id="i">Pasang sekarang</button>';$('i').onclick=()=>p.prompt()};
+ setTimeout(()=>{if(!p)$('d').innerHTML='<b>4. Chrome</b><p class="no">Belum ada sinyal bahwa Chrome mengizinkan pemasangan.</p><p>Kalau nomor 1 sampai 3 semuanya ✓, kemungkinan penyebabnya ada di HP atau Chrome-nya (bukan di file). Kirim hasil halaman ini ke saya.</p><p><small>'+navigator.userAgent+'</small></p>'},4000);
+})();
+</script></body></html>
