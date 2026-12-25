@@ -1,0 +1,15 @@
+{
+  "appId": "io.github.deikhapramudiaboop.doadzikir",
+  "appName": "Doa & Dzikir Segala Situasi",
+  "webDir": "www",
+  "backgroundColor": "#eef3f1",
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css",
+      "initialViewportFitValueHint": "cover"
+    }
+  }
+}

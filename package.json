@@ -1,0 +1,15 @@
+{
+  "name": "doa-dzikir",
+  "version": "1.0.0",
+  "description": "Doa & Dzikir Segala Situasi (aplikasi Android)",
+  "scripts": {},
+  "dependencies": {
+    "@capacitor/android": "8.7.2",
+    "@capacitor/cli": "8.7.2",
+    "@capacitor/core": "8.7.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "4.0.0"
+  },
+  "private": true
+}
